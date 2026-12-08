@@ -32,9 +32,12 @@
 
 	// Keep the anchor (#faq etc.) when switching; it is unknown at prerender time
 	function switchLocale(event: MouseEvent) {
-		if (!window.location.hash) return;
+		// Leave new-tab/window clicks (Ctrl/Cmd/Shift/Alt, middle button) to the browser
+		if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		const hash = window.location.hash;
+		if (!hash || hash === '#main-content') return;
 		event.preventDefault();
-		window.location.href = switchHref + window.location.hash;
+		window.location.href = switchHref + hash;
 	}
 
 	onMount(() => {
@@ -63,13 +66,13 @@
 		<div class="flex justify-between items-center h-full">
 			<!-- Logo -->
 			<a href="{base}{currentLocale === 'en' ? '/en' : '/'}" class="flex items-center">
-				<img src="{base}/images/logos/Logo AIS kratke.svg" alt="AIS CR Logo" class="logo-img" />
+				<img src="{base}/images/logos/Logo AIS kratke.svg" alt={m['alt.aiscrHome']()} class="logo-img" />
 			</a>
 			
 			<!-- Menu a ikony zarovnané doprava -->
 			<div class="hidden lg:flex items-center">
 				<!-- Navigační menu -->
-				<nav class="flex items-center" style="gap: 32px;">
+				<nav class="flex items-center" style="gap: 32px;" aria-label={m['nav.main']()}>
 					<a href="{base}{getLocalePath()}/#services" class="text-white hover:text-gray-300 transition-colors" style="font-size: 16px;">{m['nav.services']()}</a>
 					<a href="{base}{getLocalePath()}/#blog" class="text-white hover:text-gray-300 transition-colors" style="font-size: 16px;">{m['nav.blog']()}</a>
 					<a href="{base}{getLocalePath()}/#faq" class="text-white hover:text-gray-300 transition-colors" style="font-size: 16px;">{m['nav.faq']()}</a>
@@ -148,8 +151,7 @@
 		</div>
 
 	<!-- Mobile menu -->
-	{#if mobileMenuOpen}
-		<nav id="mobile-menu" class="lg:hidden border-t border-gray-800 bg-black">
+		<nav id="mobile-menu" hidden={!mobileMenuOpen} class="lg:hidden border-t border-gray-800 bg-black" aria-label={m['nav.main']()}>
 			<div class="px-2 pt-2 pb-3 space-y-1">
 				<a href="{base}{getLocalePath()}/#services" class="block px-3 py-2 text-white hover:text-gray-300 font-medium" style="font-size: 16px;" onclick={() => mobileMenuOpen = false}>{m['nav.services']()}</a>
 				<a href="{base}{getLocalePath()}/#blog" class="block px-3 py-2 text-white hover:text-gray-300 font-medium" style="font-size: 16px;" onclick={() => mobileMenuOpen = false}>{m['nav.blog']()}</a>
@@ -181,7 +183,6 @@
 					</div>
 				</div>
 			</nav>
-		{/if}
 	</div>
 </header>
 

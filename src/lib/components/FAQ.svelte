@@ -70,13 +70,11 @@
 				</h3>
 					
 					<!-- Collapsible content -->
-				{#if expandedItems.has(item.id)}
-				<div id="faq-{item.id}-panel" style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.9);">
+				<div id="faq-{item.id}-panel" hidden={!expandedItems.has(item.id)} style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.9);">
 					<p class="text-black leading-relaxed" style="font-family: 'Roboto', sans-serif;">
 						{@html (m as any)[`faq.${item.answerKey}`]()}
 					</p>
 				</div>
-					{/if}
 				</div>
 			{/each}
 		</div>

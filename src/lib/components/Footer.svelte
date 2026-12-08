@@ -128,7 +128,7 @@
 			<div class="flex flex-wrap gap-8 items-center">
 				<!-- EU + MŠMT co-financing (single image split into two clickable areas) -->
 				<div class="relative flex items-center" style="height: 44px;">
-					<img src="{base}/images/logos/{isEnglish ? 'eu-msmt-cerne-en.webp' : 'eu-msmt-cerne.webp'}" alt="{isEnglish ? 'Co-funded by the European Union / Ministry of Education, Youth and Sports of the Czech Republic' : 'Spolufinancováno Evropskou unií / Ministerstvo školství, mládeže a tělovýchovy'}" style="height: 44px; width: auto;" />
+					<img src="{base}/images/logos/{isEnglish ? 'eu-msmt-cerne-en.webp' : 'eu-msmt-cerne.webp'}" alt={m['alt.euMsmt']()} style="height: 44px; width: auto;" />
 					<a href="https://opjak.cz/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? 'Co-funded by the European Union' : 'Spolufinancováno Evropskou unií'} class="absolute top-0 bottom-0" style="left: 0; width: 60%;"></a>
 					<a href="https://msmt.gov.cz/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? 'Ministry of Education, Youth and Sports of the Czech Republic' : 'Ministerstvo školství, mládeže a tělovýchovy'} class="absolute top-0 bottom-0" style="left: 64%; right: 0;"></a>
 				</div>

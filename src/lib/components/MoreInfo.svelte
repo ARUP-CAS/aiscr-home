@@ -104,8 +104,7 @@
 				</h3>
 					
 				<!-- Collapsible content -->
-				{#if expandedItems.has(itemId)}
-					<div id="moreinfo-{itemId}-panel" style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.85);">
+					<div id="moreinfo-{itemId}-panel" hidden={!expandedItems.has(itemId)} style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.85);">
 						<p class="text-black leading-relaxed mb-4" style="font-family: 'Roboto', sans-serif;">
 							{@html (m as any)[`moreInfo.items.${itemId}.content`]()}
 						</p>
@@ -121,7 +120,6 @@
 								</a>
 							{/if}
 						</div>
-					{/if}
 				</div>
 			{/each}
 		</div>
@@ -184,8 +182,7 @@
 				</h3>
 					
 				<!-- Collapsible content -->
-				{#if expandedItems2.has(itemId)}
-					<div id="moreinfo-{itemId}-panel" style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.85);">
+					<div id="moreinfo-{itemId}-panel" hidden={!expandedItems2.has(itemId)} style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.85);">
 						<p class="text-black leading-relaxed mb-4" style="font-family: 'Roboto', sans-serif;">
 							{@html (m as any)[`moreInfo.items.${itemId}.content`]()}
 						</p>
@@ -201,7 +198,6 @@
 								</a>
 							{/if}
 						</div>
-					{/if}
 				</div>
 			{/each}
 		</div>

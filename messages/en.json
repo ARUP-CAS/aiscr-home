@@ -229,5 +229,11 @@
 	"blog.copyLink": "Copy link",
 	"blog.shareLinkedin": "Share on LinkedIn",
 	"blog.shareBluesky": "Share on Bluesky",
-	"blog.shareFacebook": "Share on Facebook"
+	"blog.shareFacebook": "Share on Facebook",
+	"nav.main": "Main navigation",
+	"alt.aiscrHome": "AIS CR – home page",
+	"alt.euMsmt": "Co-funded by the European Union / Ministry of Education, Youth and Sports of the Czech Republic",
+	"error.title": "Error",
+	"error.notFound": "Page not found",
+	"error.backHome": "Back to the home page"
 }

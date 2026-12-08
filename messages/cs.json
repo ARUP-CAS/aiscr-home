@@ -229,5 +229,11 @@
 	"blog.copyLink": "Kopírovat odkaz",
 	"blog.shareLinkedin": "Sdílet na LinkedIn",
 	"blog.shareBluesky": "Sdílet na Bluesky",
-	"blog.shareFacebook": "Sdílet na Facebooku"
+	"blog.shareFacebook": "Sdílet na Facebooku",
+	"nav.main": "Hlavní navigace",
+	"alt.aiscrHome": "AIS CR – úvodní stránka",
+	"alt.euMsmt": "Spolufinancováno Evropskou unií / Ministerstvo školství, mládeže a tělovýchovy",
+	"error.title": "Chyba",
+	"error.notFound": "Stránka nebyla nalezena",
+	"error.backHome": "Zpět na úvodní stránku"
 }

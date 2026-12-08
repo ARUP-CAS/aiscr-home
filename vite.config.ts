@@ -9,7 +9,11 @@ export default defineConfig({
 		sveltekit(),
 		paraglideVitePlugin({
 			project: './project.inlang',
-			outdir: './src/lib/paraglide'
+			outdir: './src/lib/paraglide',
+			// Locale comes from the URL via load in +layout.ts and lives per tab.
+			// The default cookie strategy is shared across tabs, so a CS tab could
+			// render English text after an EN tab was opened.
+			strategy: ['globalVariable', 'baseLocale']
 		})
 	]
 });
