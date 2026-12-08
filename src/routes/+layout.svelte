@@ -25,8 +25,6 @@
 <svelte:head>
 	<link rel="icon" type="image/png" href="{base}/ais-mini.png" />
 	<link rel="canonical" href={canonicalUrl} />
-	<title>AIS CR - Archeologický informační systém České republiky</title>
-	<meta name="description" content="AIS CR nabízí jednotné a přehledné digitální prostředí pro archeologická data z České republiky." />
 </svelte:head>
 
 <a href="#main-content" class="skip-link">{m['nav.skipToContent']()}</a>
