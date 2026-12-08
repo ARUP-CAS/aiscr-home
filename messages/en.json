@@ -48,6 +48,8 @@
 	"aria.youtube": "YouTube",
 	"aria.bluesky": "Bluesky",
 	"aria.github": "GitHub",
+	"aria.carouselLeft": "Previous articles",
+	"aria.carouselRight": "Next articles",
 	"hero.title": "Archaeological Information System of the Czech Republic (AIS CR)",
 	"hero.subtitle": "Your digital gateway to the world of Czech archaeology",
 	"hero.description": "The AIS CR offers a unified and user-friendly digital environment for archaeological data from the Czech Republic.",
