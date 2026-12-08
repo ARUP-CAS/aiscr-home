@@ -1,57 +1,59 @@
 <script lang="ts">
 	// Header komponenta pro navigaci
-	import { Menu, Facebook, Linkedin, Youtube, Github, Globe } from '@lucide/svelte';
+	import { Menu, X, Facebook, Linkedin, Youtube, Github, Globe } from '@lucide/svelte';
 	import { m } from '$lib/paraglide/messages.js';
+	import { getLocale } from '$lib/paraglide/runtime';
 	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
+	import { page } from '$app/state';
 
 	let mobileMenuOpen = $state(false);
-	let currentLocale = $state('cs');
 	let isScrolled = $state(false);
-	
-	// Detect locale from URL - respektuje base path
-	function detectLocale(): string {
-		if (typeof window === 'undefined') return 'cs';
-		// Odstranit base path z pathname pro správnou detekci
-		const pathname = window.location.pathname.replace(base, '');
-		return pathname.startsWith('/en') ? 'en' : 'cs';
-	}
-	
+
+	// The locale is known at render time (set by load in +layout.ts), so the prerendered
+	// HTML already has the right label and links and nothing changes after hydration (#54).
+	const currentLocale = getLocale();
+	const targetLocale = currentLocale === 'en' ? 'cs' : 'en';
+
 	// Get locale path for links (empty for CS, '/en' for EN)
 	function getLocalePath(): string {
 		return currentLocale === 'en' ? '/en' : '';
 	}
-	
-	// Language switcher - redirect to correct URL for static site
-	function toggleLocale() {
-		if (typeof window === 'undefined') return;
-		
-		// Odstranit base path z pathname
-		const pathname = window.location.pathname.replace(base, '');
-		const hash = window.location.hash;
-		
-		if (currentLocale === 'cs') {
-			// Switch to English: add /en prefix
-			window.location.href = base + '/en' + pathname + hash;
-		} else {
-			// Switch to Czech: remove /en prefix
-			const newPath = pathname.replace(/^\/en/, '') || '/';
-			window.location.href = base + newPath + hash;
-		}
+
+	// Link to the same page in the other language. `base` is relative during prerender
+	// (paths.relative) and absolute in the browser – strip it only in the latter case.
+	const switchHref = $derived.by(() => {
+		let pathname: string = page.url.pathname;
+		if (base.startsWith('/') && pathname.startsWith(base)) pathname = pathname.slice(base.length);
+		const target =
+			currentLocale === 'en' ? pathname.replace(/^\/en(?=\/|$)/, '') || '/' : '/en' + pathname;
+		return base + target;
+	});
+
+	// Keep the anchor (#faq etc.) when switching; it is unknown at prerender time
+	function switchLocale(event: MouseEvent) {
+		if (!window.location.hash) return;
+		event.preventDefault();
+		window.location.href = switchHref + window.location.hash;
 	}
-	
+
 	onMount(() => {
-		// Detect locale on mount
-		currentLocale = detectLocale();
-		
 		const handleScroll = () => {
 			isScrolled = window.scrollY > 50;
 		};
-		
+		const handleKeydown = (event: KeyboardEvent) => {
+			if (event.key === 'Escape' && mobileMenuOpen) {
+				mobileMenuOpen = false;
+				document.getElementById('mobile-menu-button')?.focus();
+			}
+		};
+
 		window.addEventListener('scroll', handleScroll, { passive: true });
-		
+		window.addEventListener('keydown', handleKeydown);
+
 		return () => {
 			window.removeEventListener('scroll', handleScroll);
+			window.removeEventListener('keydown', handleKeydown);
 		};
 	});
 </script>
@@ -77,14 +79,18 @@
 				</nav>
 
 				<!-- Language switcher -->
-				<button 
-					onclick={toggleLocale}
+				<a
+					href={switchHref}
+					hreflang={targetLocale}
+					data-sveltekit-reload
+					aria-label={m['nav.switchLanguage']()}
+					onclick={switchLocale}
 					class="flex items-center ml-8 mr-4 px-3 py-1 text-white hover:text-gray-300 transition-colors border border-white/30 rounded"
 					style="gap: 6px;"
 				>
-					<Globe size="16" />
-					<span class="text-sm font-medium uppercase">{currentLocale}</span>
-				</button>
+					<Globe size="16" aria-hidden="true" />
+					<span class="text-sm font-medium uppercase" lang={targetLocale}>{targetLocale}</span>
+				</a>
 				
 				<!-- Sociální ikony -->
 				<div class="flex items-center" style="gap: 12px;">
@@ -110,29 +116,40 @@
 
 			<!-- Mobile menu button and language switcher -->
 			<div class="lg:hidden flex items-center" style="gap: 12px;">
-				<button 
-					onclick={toggleLocale}
+				<a
+					href={switchHref}
+					hreflang={targetLocale}
+					data-sveltekit-reload
+					aria-label={m['nav.switchLanguage']()}
+					onclick={switchLocale}
 					class="flex items-center px-2 py-1 text-white hover:text-gray-300 transition-colors border border-white/30 rounded"
 					style="gap: 4px;"
 				>
-					<Globe size="16" />
-					<span class="text-xs font-medium uppercase">{currentLocale}</span>
-				</button>
-				
+					<Globe size="16" aria-hidden="true" />
+					<span class="text-xs font-medium uppercase" lang={targetLocale}>{targetLocale}</span>
+				</a>
+
 				<button
 					type="button"
+					id="mobile-menu-button"
 					class="text-white hover:text-gray-300 transition-colors"
-					aria-label={m['nav.openMenu']()}
-					onclick={() => mobileMenuOpen = !mobileMenuOpen}
+					aria-label={mobileMenuOpen ? m['nav.closeMenu']() : m['nav.openMenu']()}
+					aria-expanded={mobileMenuOpen}
+					aria-controls="mobile-menu"
+					onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
 				>
-					<Menu size="24" />
+					{#if mobileMenuOpen}
+						<X size="24" aria-hidden="true" />
+					{:else}
+						<Menu size="24" aria-hidden="true" />
+					{/if}
 				</button>
 			</div>
 		</div>
 
 	<!-- Mobile menu -->
 	{#if mobileMenuOpen}
-		<div class="lg:hidden border-t border-gray-800 bg-black">
+		<nav id="mobile-menu" class="lg:hidden border-t border-gray-800 bg-black">
 			<div class="px-2 pt-2 pb-3 space-y-1">
 				<a href="{base}{getLocalePath()}/#services" class="block px-3 py-2 text-white hover:text-gray-300 font-medium" style="font-size: 16px;" onclick={() => mobileMenuOpen = false}>{m['nav.services']()}</a>
 				<a href="{base}{getLocalePath()}/#blog" class="block px-3 py-2 text-white hover:text-gray-300 font-medium" style="font-size: 16px;" onclick={() => mobileMenuOpen = false}>{m['nav.blog']()}</a>
@@ -163,7 +180,7 @@
 						</a>
 					</div>
 				</div>
-			</div>
+			</nav>
 		{/if}
 	</div>
 </header>

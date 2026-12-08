@@ -2,19 +2,15 @@
 	// Footer komponenta
 	import { MapPin, User, Globe, Mail, Facebook, Linkedin, Youtube, Github, CircleUser, Compass, MailOpen } from '@lucide/svelte';
 	import { m } from '$lib/paraglide/messages.js';
-	import { onMount } from 'svelte';
+	import { getLocale } from '$lib/paraglide/runtime';
 	import { base } from '$app/paths';
 	
 	// Props pro callback na otevření cookie banneru
 	let { onOpenCookies } = $props<{ onOpenCookies: () => void }>();
 	
-	let isEnglish = $state(false);
-	
-	onMount(() => {
-		// Odstranit base path z pathname pro správnou detekci
-		const pathname = window.location.pathname.replace(base, '');
-		isEnglish = pathname.startsWith('/en');
-	});
+	// Locale at render time (set by load in +layout.ts), so the prerendered EN page
+	// has English links and logos right away, not only after hydration (#54)
+	const isEnglish = getLocale() === 'en';
 	
 	function getLocalePath(): string {
 		return isEnglish ? '/en' : '';
@@ -163,7 +159,7 @@
 				<span>{@html m['footer.copyright']()}</span>
 				<a href="https://amcr-help.aiscr.cz/zakladni-info/osobni-udaje.html" class="hover:text-gray-700 underline" target="_blank" rel="noopener noreferrer">{m['footer.privacyPolicy']()}</a>
 				<a href="{base}{getLocalePath()}/#terms" class="hover:text-gray-700 underline">{m['footer.termsOfUse']()}</a>
-				<button onclick={onOpenCookies} class="hover:text-gray-700 underline">{m['footer.cookiePolicy']()}</button>
+				<button type="button" onclick={onOpenCookies} class="hover:text-gray-700 underline">{m['footer.cookiePolicy']()}</button>
 				<span>{m['footer.designBy']()}</span>
 			</div>
 
