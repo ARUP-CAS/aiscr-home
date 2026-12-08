@@ -15,6 +15,7 @@
 
 <svelte:head>
 	<title>{m['meta.title']()}</title>
+	<meta name="description" content={m['meta.description']()} />
 </svelte:head>
 
 <Hero />

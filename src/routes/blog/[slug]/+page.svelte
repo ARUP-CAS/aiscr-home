@@ -51,6 +51,8 @@
 	<title>{post.title} - AIS CR Blog</title>
 	{#if post.excerpt}
 		<meta name="description" content={post.excerpt} />
+	{:else}
+		<meta name="description" content={m['meta.description']()} />
 	{/if}
 </svelte:head>
 

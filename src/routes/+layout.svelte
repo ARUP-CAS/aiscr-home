@@ -1,6 +1,5 @@
 <script lang="ts">
 	import '../app.css';
-	import { m } from '$lib/paraglide/messages.js';
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import CookieBanner from '$lib/components/CookieBanner.svelte';
@@ -35,8 +34,6 @@
 <svelte:head>
 	<link rel="icon" type="image/png" href="{base}/ais-mini.png" />
 	<link rel="canonical" href={canonicalUrl} />
-	<title>{m['meta.title']()}</title>
-	<meta name="description" content={m['meta.description']()} />
 </svelte:head>
 
 <div class="min-h-screen flex flex-col">
