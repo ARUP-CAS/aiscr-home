@@ -44,11 +44,12 @@
 			"esbuild"
 		],
 		"overrides": {
-			"postcss-selector-parser@<6.1.5": "^6.1.5"
+			"postcss-selector-parser@<6.1.5": "^6.1.5",
+			"cross-spawn@<7.1.1": "^7.1.2"
 		}
 	},
 	"dependencies": {
 		"@lucide/svelte": "^0.544.0",
-		"dompurify": "^3.4.17"
+		"dompurify": "^3.5.1"
 	}
 }
