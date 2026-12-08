@@ -205,19 +205,23 @@
 		<!-- Navigation buttons moved below -->
 		<div class="flex justify-end space-x-3">
 			<button
+				type="button"
+				aria-label={m['aria.carouselLeft']()}
 				onclick={scrollLeft}
 				class="bg-white rounded-full p-3 shadow-md transition-shadow {canScrollLeft ? 'hover:shadow-lg' : 'opacity-50 cursor-not-allowed'}"
 				disabled={!canScrollLeft}
 			>
-				<ArrowLeft size="20" color={canScrollLeft ? "#666" : "#ccc"} />
+				<ArrowLeft aria-hidden="true" size="20" color={canScrollLeft ? "#666" : "#ccc"} />
 			</button>
 
 			<button
+				type="button"
+				aria-label={m['aria.carouselRight']()}
 				onclick={scrollRight}
 				class="bg-white rounded-full p-3 shadow-md transition-shadow {canScrollRight ? 'hover:shadow-lg' : 'opacity-50 cursor-not-allowed'}"
 				disabled={!canScrollRight}
 			>
-				<ArrowRight size="20" color={canScrollRight ? "#666" : "#ccc"} />
+				<ArrowRight aria-hidden="true" size="20" color={canScrollRight ? "#666" : "#ccc"} />
 			</button>
 		</div>
 

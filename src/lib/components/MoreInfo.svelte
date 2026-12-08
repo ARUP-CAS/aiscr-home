@@ -81,24 +81,31 @@
 					{/if}
 					
 				<!-- Collapsible header -->
-				<button 
-					class="w-full text-left hover:bg-gray-50 transition-colors flex items-center justify-between"
-					style="padding: 24px; background-color: rgba(255, 255, 255, 0.85); cursor: pointer;"
-					onclick={() => toggleItem(itemId)}
-				>
-						<h3 class="text-base font-medium text-black pr-4" style="font-family: 'Roboto', sans-serif;">
+				<h3 class="m-0">
+					<button
+						type="button"
+						id="moreinfo-{itemId}-button"
+						class="w-full text-left hover:bg-gray-50 transition-colors flex items-center justify-between"
+						style="padding: 24px; background-color: rgba(255, 255, 255, 0.85); cursor: pointer;"
+						aria-expanded={expandedItems.has(itemId)}
+						aria-controls="moreinfo-{itemId}-panel"
+						onclick={() => toggleItem(itemId)}
+					>
+						<span class="text-base font-medium text-black pr-4" style="font-family: 'Roboto', sans-serif;">
 							{(m as any)[`moreInfo.items.${itemId}.title`]()}
-						</h3>
-						<ChevronDown 
-							size="20" 
-							color="#666" 
+						</span>
+						<ChevronDown
+							aria-hidden="true"
+							size="20"
+							color="#666"
 							class="transform transition-transform flex-shrink-0 {expandedItems.has(itemId) ? 'rotate-180' : ''}"
 						/>
 					</button>
+				</h3>
 					
 				<!-- Collapsible content -->
 				{#if expandedItems.has(itemId)}
-					<div style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.85);">
+					<div id="moreinfo-{itemId}-panel" style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.85);">
 						<p class="text-black leading-relaxed mb-4" style="font-family: 'Roboto', sans-serif;">
 							{@html (m as any)[`moreInfo.items.${itemId}.content`]()}
 						</p>
@@ -154,24 +161,31 @@
 					{/if}
 					
 				<!-- Collapsible header -->
-				<button 
-					class="w-full text-left hover:bg-gray-50 transition-colors flex items-center justify-between"
-					style="padding: 24px; background-color: rgba(255, 255, 255, 0.85); cursor: pointer;"
-					onclick={() => toggleItem2(itemId)}
-				>
-						<h3 class="text-base font-medium text-black pr-4" style="font-family: 'Roboto', sans-serif;">
+				<h3 class="m-0">
+					<button
+						type="button"
+						id="moreinfo-{itemId}-button"
+						class="w-full text-left hover:bg-gray-50 transition-colors flex items-center justify-between"
+						style="padding: 24px; background-color: rgba(255, 255, 255, 0.85); cursor: pointer;"
+						aria-expanded={expandedItems2.has(itemId)}
+						aria-controls="moreinfo-{itemId}-panel"
+						onclick={() => toggleItem2(itemId)}
+					>
+						<span class="text-base font-medium text-black pr-4" style="font-family: 'Roboto', sans-serif;">
 							{(m as any)[`moreInfo.items.${itemId}.title`]()}
-						</h3>
-						<ChevronDown 
-							size="20" 
-							color="#666" 
+						</span>
+						<ChevronDown
+							aria-hidden="true"
+							size="20"
+							color="#666"
 							class="transform transition-transform flex-shrink-0 {expandedItems2.has(itemId) ? 'rotate-180' : ''}"
 						/>
 					</button>
+				</h3>
 					
 				<!-- Collapsible content -->
 				{#if expandedItems2.has(itemId)}
-					<div style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.85);">
+					<div id="moreinfo-{itemId}-panel" style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.85);">
 						<p class="text-black leading-relaxed mb-4" style="font-family: 'Roboto', sans-serif;">
 							{@html (m as any)[`moreInfo.items.${itemId}.content`]()}
 						</p>

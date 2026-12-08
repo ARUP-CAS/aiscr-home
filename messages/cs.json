@@ -48,6 +48,8 @@
 	"aria.youtube": "YouTube",
 	"aria.bluesky": "Bluesky",
 	"aria.github": "GitHub",
+	"aria.carouselLeft": "Předchozí články",
+	"aria.carouselRight": "Další články",
 	"hero.title": "Archeologický informační systém České republiky (AIS CR)",
 	"hero.subtitle": "Digitální brána do světa české archeologie",
 	"hero.description": "AIS CR nabízí jednotné a přehledné digitální prostředí pro archeologická data z České republiky",

@@ -47,24 +47,31 @@
 			{#each faqItems as item}
 				<div style="border-bottom: 1px solid #000000;">
 					<!-- Collapsible header -->
-				<button 
-					class="w-full text-left hover:bg-gray-50 transition-colors flex items-center justify-between"
-					style="padding: 24px; background-color: rgba(255, 255, 255, 0.9); cursor: pointer;"
-					onclick={() => toggleItem(item.id)}
-				>
-				<h3 class="text-base font-medium text-black pr-4" style="font-family: 'Roboto', sans-serif;">
-					{(m as any)[`faq.${item.questionKey}`]()}
-				</h3>
-						<ChevronDown 
-							size="20" 
-							color="#666" 
+				<h3 class="m-0">
+					<button
+						type="button"
+						id="faq-{item.id}-button"
+						class="w-full text-left hover:bg-gray-50 transition-colors flex items-center justify-between"
+						style="padding: 24px; background-color: rgba(255, 255, 255, 0.9); cursor: pointer;"
+						aria-expanded={expandedItems.has(item.id)}
+						aria-controls="faq-{item.id}-panel"
+						onclick={() => toggleItem(item.id)}
+					>
+						<span class="text-base font-medium text-black pr-4" style="font-family: 'Roboto', sans-serif;">
+							{(m as any)[`faq.${item.questionKey}`]()}
+						</span>
+						<ChevronDown
+							aria-hidden="true"
+							size="20"
+							color="#666"
 							class="transform transition-transform flex-shrink-0 {expandedItems.has(item.id) ? 'rotate-180' : ''}"
 						/>
 					</button>
+				</h3>
 					
 					<!-- Collapsible content -->
 				{#if expandedItems.has(item.id)}
-				<div style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.9);">
+				<div id="faq-{item.id}-panel" style="padding: 0 24px 24px 24px; background-color: rgba(255, 255, 255, 0.9);">
 					<p class="text-black leading-relaxed" style="font-family: 'Roboto', sans-serif;">
 						{@html (m as any)[`faq.${item.answerKey}`]()}
 					</p>
