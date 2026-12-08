@@ -208,7 +208,7 @@
 			
 		<!-- Team photo -->
 	<div style="margin-top: 48px; position: relative; z-index: 10;">
-		<img src="{base}/images/people/ais-staff.webp" alt="Tým AIS CR" style="width: 100%; height: auto;" />
+		<img src="{base}/images/people/ais-staff.webp" alt={m['alt.team']()} style="width: 100%; height: auto;" />
 	</div>
 	</div>
 </section>
@@ -533,13 +533,13 @@
 		<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center">
 			<div class="flex items-center justify-center">
 				<a href="https://www.mk.gov.cz/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-					<img src="{base}/images/partners/ministerstvo-kultury.png" alt="Ministerstvo kultury" style="max-height: 80px; width: auto;" />
+					<img src="{base}/images/partners/ministerstvo-kultury.png" alt={m['alt.ministryCulture']()} style="max-height: 80px; width: auto;" />
 				</a>
 			</div>
 
 		<div class="flex items-center justify-center">
 			<a href="https://www.avcr.cz/cs/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-				<img src="{base}/images/partners/{isEnglish ? 'av-en.png' : 'av.png'}" alt="Akademie věd ČR" style="max-height: 80px; width: auto;" />
+				<img src="{base}/images/partners/{isEnglish ? 'av-en.png' : 'av.png'}" alt={m['alt.cas']()} style="max-height: 80px; width: auto;" />
 			</a>
 		</div>
 
@@ -557,7 +557,7 @@
 
 		<div class="flex items-center justify-center">
 			<a href="https://www.npu.cz/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-				<img src="{base}/images/partners/{isEnglish ? 'npu-en.webp' : 'npu.png'}" alt="Národní památkový ústav" style="max-height: 80px; width: auto;" />
+				<img src="{base}/images/partners/{isEnglish ? 'npu-en.webp' : 'npu.png'}" alt={m['alt.npu']()} style="max-height: 80px; width: auto;" />
 			</a>
 		</div>
 
@@ -578,7 +578,7 @@
 
 		<div class="flex items-center justify-center">
 			<a href="https://www.ibot.cas.cz/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-				<img src="{base}/images/partners/{isEnglish ? 'botanicky-ustav-en.png' : 'botanicky-ustav.png'}" alt="Botanický ústav" style="max-height: 80px; width: auto;" />
+				<img src="{base}/images/partners/{isEnglish ? 'botanicky-ustav-en.png' : 'botanicky-ustav.png'}" alt={m['alt.botany']()} style="max-height: 80px; width: auto;" />
 			</a>
 		</div>
 
@@ -590,13 +590,13 @@
 
 			<div class="flex items-center justify-center">
 				<a href="https://praha.eu/magistrat" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-					<img src="{base}/images/partners/magistrat-prahy.png" alt="Praha" style="max-height: 80px; width: auto;" />
+					<img src="{base}/images/partners/magistrat-prahy.png" alt={m['alt.prague']()} style="max-height: 80px; width: auto;" />
 				</a>
 			</div>
 
 		<div class="flex items-center justify-center">
 			<a href="https://www.pardubickykraj.cz/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-				<img src="{base}/images/partners/pardubicky-kraj.png" alt="Pardubický kraj" style="max-height: 80px; width: auto;" />
+				<img src="{base}/images/partners/pardubicky-kraj.png" alt={m['alt.pardubice']()} style="max-height: 80px; width: auto;" />
 			</a>
 		</div>
 
@@ -611,31 +611,31 @@
 		<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 items-center mt-8">
 			<div class="flex items-center justify-center">
 				<a href="https://stredoceskykraj.cz/web/urad" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-					<img src="{base}/images/partners/stedocech-logo.jpg" alt="Středočeský kraj" style="max-height: 25px; width: auto;" />
+					<img src="{base}/images/partners/stedocech-logo.jpg" alt={m['alt.centralBohemia']()} style="max-height: 25px; width: auto;" />
 				</a>
 			</div>
 
 			<div class="flex items-center justify-center">
 				<a href="https://www.muzeumbrna.cz/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-					<img src="{base}/images/partners/mmb-logo.webp" alt="Muzeum města Brna" style="max-height: 50px; width: auto;" />
+					<img src="{base}/images/partners/mmb-logo.webp" alt={m['alt.brnoMuseum']()} style="max-height: 50px; width: auto;" />
 				</a>
 			</div>
 
 			<div class="flex items-center justify-center">
 				<a href="https://www.kraj-lbc.cz/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-					<img src="{base}/images/partners/liberec-logo.webp" alt="Liberecký kraj" style="max-height: 40px; width: auto;" />
+					<img src="{base}/images/partners/liberec-logo.webp" alt={m['alt.liberec']()} style="max-height: 40px; width: auto;" />
 				</a>
 			</div>
 
 			<div class="flex items-center justify-center">
 				<a href="https://www.jmk.cz/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-					<img src="{base}/images/partners/jihomorava-logo.webp" alt="Jihomoravský kraj" style="max-height: 80px; width: auto;" />
+					<img src="{base}/images/partners/jihomorava-logo.webp" alt={m['alt.southMoravia']()} style="max-height: 80px; width: auto;" />
 				</a>
 			</div>
 
 			<div class="flex items-center justify-center">
 				<a href="https://www.khk.cz/" target="_blank" rel="noopener noreferrer" class="hover:opacity-80 transition-opacity">
-					<img src="{base}/images/partners/kralovehradecky-kraj.png" alt="Královéhradecký kraj" style="max-height: 40px; width: auto;" />
+					<img src="{base}/images/partners/kralovehradecky-kraj.png" alt={m['alt.hradec']()} style="max-height: 40px; width: auto;" />
 				</a>
 			</div>
 		</div>
