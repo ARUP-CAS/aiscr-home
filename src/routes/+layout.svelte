@@ -16,6 +16,12 @@
 		openCookieBanner = true;
 	}
 
+	// Move focus explicitly: the router skips the native focus move when the hash is unchanged
+	function focusMain(event: MouseEvent) {
+		event.preventDefault();
+		document.getElementById('main-content')?.focus();
+	}
+
 	// The locale is set by load in +layout.ts (during prerender and in the browser).
 
 	// Canonical URL pro SEO - vždy odkazuje na produkční doménu
@@ -27,7 +33,7 @@
 	<link rel="canonical" href={canonicalUrl} />
 </svelte:head>
 
-<a href="#main-content" class="skip-link">{m['nav.skipToContent']()}</a>
+<a href="#main-content" class="skip-link" onclick={focusMain}>{m['nav.skipToContent']()}</a>
 <!-- Cookie banner comes first in the DOM so it is the first thing reachable by keyboard -->
 <CookieBanner bind:shouldOpen={openCookieBanner} />
 <div class="min-h-screen flex flex-col">
