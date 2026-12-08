@@ -3,10 +3,9 @@
 	import Header from '$lib/components/Header.svelte';
 	import Footer from '$lib/components/Footer.svelte';
 	import CookieBanner from '$lib/components/CookieBanner.svelte';
-	import { setLocale } from '$lib/paraglide/runtime';
+	import { m } from '$lib/paraglide/messages.js';
 	import { base } from '$app/paths';
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
 
 	let { children } = $props();
 	
@@ -17,16 +16,8 @@
 		openCookieBanner = true;
 	}
 
-	// Initialize locale from URL on mount (for client-side hydration)
-	onMount(() => {
-		if (typeof window !== 'undefined') {
-			// Odstranit base path z pathname pro správnou detekci locale
-			const pathname = window.location.pathname.replace(base, '');
-			const locale = pathname.startsWith('/en') ? 'en' : 'cs';
-			setLocale(locale);
-		}
-	});
-	
+	// The locale is set by load in +layout.ts (during prerender and in the browser).
+
 	// Canonical URL pro SEO - vždy odkazuje na produkční doménu
 	const canonicalUrl = $derived(`https://www.aiscr.cz${page.url.pathname}`);
 </script>
@@ -38,11 +29,32 @@
 	<meta name="description" content="AIS CR nabízí jednotné a přehledné digitální prostředí pro archeologická data z České republiky." />
 </svelte:head>
 
+<a href="#main-content" class="skip-link">{m['nav.skipToContent']()}</a>
+<!-- Cookie banner comes first in the DOM so it is the first thing reachable by keyboard -->
+<CookieBanner bind:shouldOpen={openCookieBanner} />
 <div class="min-h-screen flex flex-col">
 	<Header />
-	<main class="flex-1" style="padding-top: 120px;">
+	<main id="main-content" tabindex="-1" class="flex-1 focus:outline-none" style="padding-top: 120px;">
 		{@render children?.()}
 	</main>
 	<Footer onOpenCookies={triggerCookieBanner} />
-	<CookieBanner bind:shouldOpen={openCookieBanner} />
 </div>
+
+<style>
+	.skip-link {
+		position: fixed;
+		top: 8px;
+		left: 8px;
+		z-index: 100;
+		padding: 12px 16px;
+		background: #ffffff;
+		color: #000000;
+		border: 2px solid #000000;
+		font-weight: 500;
+		transform: translateY(-200%);
+	}
+
+	.skip-link:focus {
+		transform: none;
+	}
+</style>
