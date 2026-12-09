@@ -369,7 +369,7 @@
 			</div>
 
 			<div class="text-center">
-				<a href="https://ufg.phil-fak.uni-koeln.de/mitarbeiterinnen/wissenschaftliche-mitarbeiterinnen/dr-johanna-hilpert" target="_blank" rel="noopener noreferrer">
+				<a href="https://ufg.phil-fak.uni-koeln.de/institut/mitarbeiterinnen/wissenschaftliche-mitarbeiterinnen/dr-johanna-hilpert" target="_blank" rel="noopener noreferrer">
 					<img src="{base}/images/people/hilpert.webp" alt="Johanna Hilpert" class="rounded-full mb-4 object-cover mx-auto hover:opacity-80 transition-opacity" style="width: 80px; height: 80px;" />
 				</a>
 				<h4 class="font-semibold text-black text-sm" style="font-family: 'Roboto', sans-serif;">
